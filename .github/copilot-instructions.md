@@ -4,8 +4,10 @@ This repo (bluesky) uses the **hbix** platform: **6 REST APIs** for Canadian
 building-energy analysis (building codes, geocoding, weather, building stock,
 EnergyPlus/OpenStudio modelling lookups, and simulation runs). Other agents in
 this repo reach them as MCP servers (see `.mcp.json`), but Copilot in this
-environment has **no MCP support** — call the same services over plain HTTP
-instead. Every MCP tool has an equivalent REST endpoint behind the same base
+environment may have **no native MCP support** — call the same services over plain HTTP
+instead (or via the vendored Python clients below). Copilot CLI can optionally
+connect natively through `/mcp` or a trusted workspace `.mcp.json` (service URL
+`<base>/<service>/mcp`, subject to org policy; never commit keys). Every MCP tool has an equivalent REST endpoint behind the same base
 URL.
 
 ## Base URL and services
@@ -71,7 +73,7 @@ curl -H "X-API-Key: $HBIX_API_KEY" \
 
 ## Python clients (vendored in the `bluesky.hbix` package — no download needed)
 
-Copilot has no native MCP here, so use the stdlib-only clients that ship with
+Unless native MCP is available, use the stdlib-only clients that ship with
 `pip install -e .` (`src/bluesky/hbix/`). They read `HBIX_API_KEY` (and optional
 `HBIX_API_URL`) from the environment; they do **not** load `.env` (the
 devcontainer shell already does).
