@@ -219,7 +219,7 @@ Energy simulation dependencies (OpenStudio, EnergyPlus, OS-HPXML) are managed th
 ```toml
 dependencies = [
     "h2k-hpxml @ git+https://github.com/canmet-energy/h2k-hpxml.git@refactor",
-    "openstudio==3.9.0",  # Installed via h2k-hpxml
+    "openstudio>=3.11.0",  # Installed via h2k-hpxml
     ...
 ]
 ```
@@ -537,7 +537,7 @@ Update both simultaneously when bumping versions.
 
 Notable dependencies with specific roles:
 - `h2k-hpxml` - NRCan's H2K to HPXML library (includes OpenStudio and EnergyPlus installation)
-- `openstudio==3.9.0` - Energy modeling library (installed via h2k-hpxml)
+- `openstudio>=3.11.0` - Energy modeling library (installed via h2k-hpxml)
 - `click` - CLI framework
 - `rich` - Terminal formatting and output
 - `pyfiglet` - ASCII art generation

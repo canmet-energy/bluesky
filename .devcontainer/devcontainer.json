@@ -46,7 +46,8 @@
 				"ms-toolsai.jupyter",
 				"openai.chatgpt",
 				"Anthropic.claude-code",
-				"GitHub.copilot"
+				"GitHub.copilot",
+				"GitHub.copilot-chat"
 			],
 			"settings": {
 				// Copies ~/.gitconfig (and relevant includes) into the container

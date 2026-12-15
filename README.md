@@ -8,13 +8,13 @@ This repository provides developers with a ready-to-use environment for building
 
 ### Pre-installed Core Tools
 - **Python** (3.12+) - Modern Python environment with UV package manager
-  - `openstudio` (3.9.0) - OpenStudio Python bindings
+  - `openstudio` (3.11.0) - OpenStudio Python bindings
   - `h2k-hpxml` - Hot2000 to HPXML translation library
   - `pandas`, `numpy` - Data analysis and scientific computing
 - **Ruby** (3.2.2) - Native OpenStudio scripting language
   - `openstudio` gem - OpenStudio Ruby SDK
   - `openstudio-standards` (v0.8.4) - NECB, ASHRAE 90.1, DOE prototypes
-- **OpenStudio** (3.9.0) - Energy modeling and simulation platform
+- **OpenStudio** (3.11.0) - Energy modeling and simulation platform
 - **EnergyPlus** - Building energy simulation engine (included with OpenStudio)
 - **Hot2000** - Canadian residential building simulation (via Wine)
 
@@ -274,7 +274,7 @@ All Python, Node.js, UV, and system tools are automatically configured to work w
 
 ### Building Energy Simulation
 - **h2k-hpxml** - NRCan's H2K to HPXML conversion library (includes OpenStudio and EnergyPlus)
-- **OpenStudio** (3.9.0) - Energy modeling platform (via h2k-hpxml)
+- **OpenStudio** (3.11.0) - Energy modeling platform (via h2k-hpxml)
 - **EnergyPlus** - Whole building energy simulation (bundled with OpenStudio)
 
 ### Python Development

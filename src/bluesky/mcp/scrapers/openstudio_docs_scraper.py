@@ -1,7 +1,7 @@
 """
 OpenStudio C++ Documentation Scraper
 
-Scrapes OpenStudio 3.9.0 C++ documentation from S3 and extracts:
+Scrapes OpenStudio 3.11.0 C++ documentation from S3 and extracts:
 - Class names, namespaces, descriptions
 - Method signatures, parameters, return types
 - Parent class relationships
@@ -60,8 +60,8 @@ class OpenStudioClass:
 class OpenStudioDocsScraper:
     """Scrapes OpenStudio C++ documentation from S3"""
 
-    BASE_URL = "https://s3.amazonaws.com/openstudio-sdk-documentation/cpp/OpenStudio-3.9.0-doc/model/html/"
-    VERSION = "3.9.0"
+    BASE_URL = "https://s3.amazonaws.com/openstudio-sdk-documentation/cpp/OpenStudio-3.11.0-doc/model/html/"
+    VERSION = "3.11.0"
 
     def __init__(self, max_concurrent: int = 50, timeout: float = 30.0):
         self.max_concurrent = max_concurrent

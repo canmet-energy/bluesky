@@ -201,7 +201,12 @@ RUN bash -c '. /usr/local/bin/certctl 2>/dev/null || true && \
     /tmp/install-scripts/install-user-claude-cli.sh'
 RUN bash -c '. /usr/local/bin/certctl 2>/dev/null || true && \
     certctl_load 2>/dev/null || true && \
-    /tmp/install-scripts/install-user-opencode-cli.sh'
+    /tmp/install-scripts/install-user-github-copilot-cli.sh || \
+    echo "WARNING: GitHub Copilot CLI install failed (optional); retry later with /tmp/install-scripts/install-user-github-copilot-cli.sh"'
+RUN bash -c '. /usr/local/bin/certctl 2>/dev/null || true && \
+    certctl_load 2>/dev/null || true && \
+    /tmp/install-scripts/install-user-opencode-cli.sh || \
+    echo "WARNING: OpenCode CLI install failed (optional); retry later with /tmp/install-scripts/install-user-opencode-cli.sh"'
 
 
 # Hot2000 Windows application setup (optional)

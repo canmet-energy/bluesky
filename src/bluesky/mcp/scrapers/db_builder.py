@@ -125,7 +125,7 @@ class DatabaseBuilder:
 
         Args:
             classes: List of OpenStudioClass objects
-            version: OpenStudio version (e.g., "3.9.0")
+            version: OpenStudio version (e.g., "3.11.0")
             source_url: Base URL of documentation
         """
         cursor = self.conn.cursor()
@@ -291,8 +291,8 @@ class DatabaseBuilder:
 def build_database(
     classes: List[OpenStudioClass],
     db_path: Path,
-    version: str = "3.9.0",
-    source_url: str = "https://s3.amazonaws.com/openstudio-sdk-documentation/cpp/OpenStudio-3.9.0-doc/model/html/",
+    version: str = "3.11.0",
+    source_url: str = "https://s3.amazonaws.com/openstudio-sdk-documentation/cpp/OpenStudio-3.11.0-doc/model/html/",
 ):
     """
     Build SQLite database from scraped classes

@@ -19,7 +19,7 @@ async def main():
         "--output",
         "-o",
         type=Path,
-        default=Path(__file__).parent.parent / "data" / "openstudio-3.9.0.db",
+        default=Path(__file__).parent.parent / "data" / "openstudio-3.11.0.db",
         help="Output database path",
     )
     parser.add_argument(
@@ -32,7 +32,7 @@ async def main():
     parser.add_argument(
         "--version",
         "-v",
-        default="3.9.0",
+        default="3.11.0",
         help="OpenStudio version",
     )
 
