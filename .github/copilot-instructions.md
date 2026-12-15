@@ -31,7 +31,8 @@ everything else under `<base>/<service>/`.
 Every request needs a per-developer API key sent as `X-API-Key`. Getting one
 is **register → admin approval → mint key**, not self-service:
 
-1. `POST /prod/auth/register` (email + password)
+1. `POST /prod/auth/register` (email only — a temporary password is emailed
+   when an admin approves the account)
 2. Wait for an admin to approve the account
 3. `POST /prod/auth/me/api-key` (with your Cognito bearer token, or via the
    `/prod/auth/login` page) to mint the key
@@ -68,22 +69,37 @@ curl -H "X-API-Key: $HBIX_API_KEY" \
 > use `curl.exe` for the real curl binary, or `Invoke-RestMethod -Headers
 > @{"X-API-Key"=$env:HBIX_API_KEY}`.
 
-## Python accelerator
+## Python clients (vendored — use these instead of hand-rolled HTTP)
 
-If you're working in Python, skip hand-rolled `requests` calls:
-
-```bash
-curl <base>/client.py -o hbix_client.py
-```
+Copilot has no native MCP here, so use the stdlib-only clients committed at
+the repo root. They read `HBIX_API_KEY` (and optional `HBIX_API_URL`) from the
+environment; they do **not** load `.env` (the devcontainer shell already does).
 
 ```python
-from hbix_client import HbixClient
-
-c = HbixClient()  # reads HBIX_API_KEY from env
-c.discover()               # list all services
-c.codes.discover()         # list codes' tools/endpoints
+from hbix_client import HbixClient          # REST, namespaced per service
+c = HbixClient()
+c.discover()                                # list all services
 c.codes.search("necb", "fenestration")
+
+from hbix_mcp_client import MCPClient       # MCP tools over JSON-RPC
+m = MCPClient("codes")
+m.list_tools()                              # discover
+m.call("get_section", {...})                # invoke
 ```
+
+- **Never edit the clients.** Refresh them with:
+  `curl -fsS <base>/client.py -o hbix_client.py` and
+  `curl -fsS <base>/mcp_client.py -o hbix_mcp_client.py`
+  (check for drift with `python hbix_mcp_client.py --check-update`).
+- **Cold starts:** services are Lambdas; the first request after idle can take
+  5–10 s. Clients default to a 35 s timeout. The REST client retries GETs and
+  some read-only POSTs only.
+- **Avoid duplicate work:** MCP clients make one attempt per call by default.
+  Pass `attempts=1` for submit/cancel/upload/mutating calls; a timeout can
+  still mean the server accepted it, so check state before retrying. Use
+  `attempts=3` only for safe read-only calls.
+- Smoke-check: `python hbix_mcp_client.py codes` (live) and `--selftest`
+  (offline; run `hbix_client.py --selftest` with `HBIX_API_KEY` unset).
 
 ## Example session
 
