@@ -176,6 +176,15 @@ rm -rf .venv
 uv venv --python "$_PY_REQ" --clear
 uv pip install -e '.[dev]'
 
+# Smoke-check the vendored hbix clients (offline selftests; live check only if a key is set)
+env -u HBIX_API_KEY .venv/bin/python -m bluesky.hbix.hbix_client --selftest || echo "⚠️ hbix REST client selftest failed"
+env -u HBIX_API_KEY .venv/bin/python -m bluesky.hbix.hbix_mcp_client --selftest || echo "⚠️ hbix MCP client selftest failed"
+if [ -n "${HBIX_API_KEY:-}" ]; then
+  .venv/bin/python -m bluesky.hbix.hbix_mcp_client codes >/dev/null && echo "✅ hbix API reachable" || echo "⚠️ hbix live check failed (key invalid or service unreachable)"
+else
+  echo "ℹ️ HBIX_API_KEY not set; skipping live hbix check (see .env.example)"
+fi
+
 # Expose system PyQGIS to the venv via .pth file (if QGIS is installed)
 if [ -n "${DEVCONTAINER_QGIS_VERSION:-}" ] && [ -d /usr/lib/python3/dist-packages/qgis ]; then
   VENV_SITE=$(.venv/bin/python -c "import site; print(site.getsitepackages()[0])")

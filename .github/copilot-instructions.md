@@ -69,28 +69,30 @@ curl -H "X-API-Key: $HBIX_API_KEY" \
 > use `curl.exe` for the real curl binary, or `Invoke-RestMethod -Headers
 > @{"X-API-Key"=$env:HBIX_API_KEY}`.
 
-## Python clients (vendored — use these instead of hand-rolled HTTP)
+## Python clients (vendored in the `bluesky.hbix` package — no download needed)
 
-Copilot has no native MCP here, so use the stdlib-only clients committed at
-the repo root. They read `HBIX_API_KEY` (and optional `HBIX_API_URL`) from the
-environment; they do **not** load `.env` (the devcontainer shell already does).
+Copilot has no native MCP here, so use the stdlib-only clients that ship with
+`pip install -e .` (`src/bluesky/hbix/`). They read `HBIX_API_KEY` (and optional
+`HBIX_API_URL`) from the environment; they do **not** load `.env` (the
+devcontainer shell already does).
 
 ```python
-from hbix_client import HbixClient          # REST, namespaced per service
+from bluesky.hbix import HbixClient          # REST, namespaced per service
 c = HbixClient()
-c.discover()                                # list all services
+c.discover()                                 # list all services
 c.codes.search("necb", "fenestration")
 
-from hbix_mcp_client import MCPClient       # MCP tools over JSON-RPC
+from bluesky.hbix import MCPClient           # MCP tools over JSON-RPC
 m = MCPClient("codes")
-m.list_tools()                              # discover
-m.call("get_section", {...})                # invoke
+m.list_tools()                               # discover
+m.call("get_section", {...})                 # invoke
 ```
 
 - **Never edit the clients.** Refresh them with:
-  `curl -fsS <base>/client.py -o hbix_client.py` and
-  `curl -fsS <base>/mcp_client.py -o hbix_mcp_client.py`
-  (check for drift with `python hbix_mcp_client.py --check-update`).
+  `curl -fsS <base>/client.py -o src/bluesky/hbix/hbix_client.py` and
+  `curl -fsS <base>/mcp_client.py -o src/bluesky/hbix/hbix_mcp_client.py`
+  (check for drift with `python src/bluesky/hbix/hbix_mcp_client.py --check-update`;
+  CI runs it weekly).
 - **Cold starts:** services are Lambdas; the first request after idle can take
   5–10 s. Clients default to a 35 s timeout. The REST client retries GETs and
   some read-only POSTs only.
@@ -98,8 +100,8 @@ m.call("get_section", {...})                # invoke
   Pass `attempts=1` for submit/cancel/upload/mutating calls; a timeout can
   still mean the server accepted it, so check state before retrying. Use
   `attempts=3` only for safe read-only calls.
-- Smoke-check: `python hbix_mcp_client.py codes` (live) and `--selftest`
-  (offline; run `hbix_client.py --selftest` with `HBIX_API_KEY` unset).
+- Smoke-check: `python -m bluesky.hbix.hbix_mcp_client codes` (live) and
+  `--selftest` (offline; run the REST client's selftest with `HBIX_API_KEY` unset).
 
 ## Example session
 
