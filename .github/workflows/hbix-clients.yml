@@ -1,0 +1,27 @@
+name: hbix client staleness
+
+on:
+  pull_request:
+    paths:
+      - hbix_client.py
+      - hbix_mcp_client.py
+      - .github/workflows/hbix-clients.yml
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Exit 1 means the served client differs from the vendored copy:
+      # re-run the curl from .github/copilot-instructions.md and commit.
+      - name: Check vendored hbix clients are current
+        run: python hbix_mcp_client.py --check-update
